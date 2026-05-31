@@ -1,66 +1,120 @@
 body {
     margin: 0;
-    min-height: 100vh;
-    font-family: Verdana, sans-serif;
-    background: linear-gradient(135deg, #f8f8f8, #ececec);
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #ebebeb;
 }
 
-.page {
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px;
-}
-
-.card {
-    width: 100%;
-    max-width: 650px;
-    background: #ffffff;
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: #f3f3f3;
     padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
-h1 {
+h1,
+h2 {
+    color: #333;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.pizza-selection,
+.order-details {
+    flex: 1;
+}
+
+.pizza-gallery,
+.toppings-gallery {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.pizza-item,
+.topping-item {
     text-align: center;
-    margin-bottom: 25px;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 10px;
+    transition: 0.2s;
 }
 
-.block {
-    margin-bottom: 18px;
+.pizza-item:hover,
+.topping-item:hover {
+    background-color: #e6e6e6;
 }
 
-select,
+.pizza-item.selected,
+.topping-item.selected {
+    background-color: #d5d5d5;
+}
+
+.pizza-item img {
+    width: 170px;
+    height: auto;
+}
+
+.topping-item img {
+    width: 120px;
+    height: auto;
+}
+
+.size-selector {
+    display: flex;
+    overflow: hidden;
+    border-radius: 25px;
+    background-color: #e6e6e6;
+}
+
+.size-option {
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+    padding: 12px;
+    transition: 0.2s;
+}
+
+.size-option input {
+    display: none;
+}
+
+.size-option.selected {
+    background-color: #d2d2d2;
+}
+
 button {
     width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    border-radius: 8px;
-}
-
-select {
-    border: 1px solid #bdbdbd;
-}
-
-button {
+    margin-top: 40px;
+    padding: 20px;
     border: none;
-    background: #ff6b35;
+    border-radius: 16px;
+    background-color: #ff6900;
     color: white;
+    font-size: 22px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 button:hover {
-    opacity: 0.9;
+    background-color: #e55f00;
 }
 
 .result-box {
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
 #result {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 50px;
     white-space: pre-line;
-    background: #f3f3f3;
-    padding: 12px;
-    border-radius: 8px;
 }
 
 .hidden {

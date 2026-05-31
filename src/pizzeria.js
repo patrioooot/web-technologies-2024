@@ -57,36 +57,98 @@ class Pizza {
     }
 }
 
-const pizzaSelect = document.getElementById("pizzaType");
-const sizeSelect = document.getElementById("size");
-const resultField = document.getElementById("result");
+let selectedPizza = "";
+let selectedSize = "";
+const selectedExtras = [];
 
-pizzaSelect.addEventListener("change", () => {
-    document.getElementById("sizeDiv").classList.remove("hidden");
-});
-
-sizeSelect.addEventListener("change", () => {
-    document.getElementById("toppingsDiv").classList.remove("hidden");
-    document.getElementById("calculateBtn").classList.remove("hidden");
-});
-
-document.getElementById("calculateBtn").addEventListener("click", () => {
-    const selectedPizza = pizzaSelect.value;
-    const selectedSize = sizeSelect.value;
+function updateOrderInfo() {
 
     if (!selectedPizza || !selectedSize) {
-        alert("Выберите пиццу и размер.");
+        document.getElementById("price").textContent = "0";
+        document.getElementById("calories").textContent = "0";
         return;
     }
 
     const order = new Pizza(selectedPizza, selectedSize);
 
-    document.querySelectorAll("#toppingsDiv input[type='checkbox']").forEach(item => {
-        if (item.checked) {
-            order.addTopping(item.value);
-        }
+    selectedExtras.forEach(extra => {
+        order.addTopping(extra);
     });
 
-    resultField.textContent =
-        `Цена: ${order.calculatePrice()} рублей\nКалорийность: ${order.calculateCalories()} Ккал`;
+    document.getElementById("price").textContent =
+        order.calculatePrice();
+
+    document.getElementById("calories").textContent =
+        order.calculateCalories();
+}
+
+document.querySelectorAll(".pizza-item").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".pizza-item")
+            .forEach(card => card.classList.remove("selected"));
+
+        item.classList.add("selected");
+
+        selectedPizza = item.dataset.type;
+
+        updateOrderInfo();
+    });
+
 });
+
+document.querySelectorAll('input[name="size"]').forEach(radio => {
+
+    radio.addEventListener("change", () => {
+
+        selectedSize = radio.value;
+
+        document.querySelectorAll(".size-option")
+            .forEach(option => option.classList.remove("selected"));
+
+        radio.parentElement.classList.add("selected");
+
+        updateOrderInfo();
+    });
+
+});
+
+document.querySelectorAll(".topping-item").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        item.classList.toggle("selected");
+
+        const topping = item.dataset.topping;
+
+        const index = selectedExtras.indexOf(topping);
+
+        if (index >= 0) {
+            selectedExtras.splice(index, 1);
+        } else {
+            selectedExtras.push(topping);
+        }
+
+        updateOrderInfo();
+    });
+
+});
+
+document.getElementById("calculateBtn")
+    .addEventListener("click", () => {
+
+        if (!selectedPizza || !selectedSize) {
+            alert("Выберите пиццу и размер.");
+            return;
+        }
+
+        const order = new Pizza(selectedPizza, selectedSize);
+
+        selectedExtras.forEach(extra => {
+            order.addTopping(extra);
+        });
+
+        document.getElementById("result").textContent =
+            `Цена: ${order.calculatePrice()} рублей\nКалорийность: ${order.calculateCalories()} Ккал`;
+    });

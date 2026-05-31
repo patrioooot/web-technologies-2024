@@ -4,48 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Пиццерия</title>
-    <link rel="stylesheet" href="styles_modified.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <main class="page">
-        <section class="card">
-            <h1>Оформление заказа</h1>
 
-            <div class="block">
-                <h2>Пицца</h2>
-                <select id="pizzaType">
-                    <option value="">Выберите</option>
-                    <option value="Маргарита">Маргарита</option>
-                    <option value="Пепперони">Пепперони</option>
-                    <option value="Баварская">Баварская</option>
-                </select>
+<div class="container">
+
+    <h1>Оформление заказа</h1>
+
+    <div class="menu">
+
+        <div class="pizza-selection">
+
+            <h2>Выберите пиццу</h2>
+
+            <div class="pizza-gallery">
+
+                <div class="pizza-item" data-type="Маргарита">
+                    <img src="assets/img/маргарита.avif" alt="Маргарита">
+                    <p>Маргарита</p>
+                </div>
+
+                <div class="pizza-item" data-type="Пепперони">
+                    <img src="assets/img/пепперони.avif" alt="Пепперони">
+                    <p>Пепперони</p>
+                </div>
+
+                <div class="pizza-item" data-type="Баварская">
+                    <img src="assets/img/баварская.avif" alt="Баварская">
+                    <p>Баварская</p>
+                </div>
+
             </div>
 
-            <div class="block hidden" id="sizeDiv">
+        </div>
+
+        <div class="order-details">
+
+            <div id="sizeDiv">
+
                 <h2>Размер</h2>
-                <select id="size">
-                    <option value="">Выберите</option>
-                    <option value="Большая">Большая</option>
-                    <option value="Маленькая">Маленькая</option>
-                </select>
+
+                <div class="size-selector">
+
+                    <label class="size-option">
+                        <input type="radio" name="size" value="Маленькая">
+                        <span>Маленькая</span>
+                    </label>
+
+                    <label class="size-option">
+                        <input type="radio" name="size" value="Большая">
+                        <span>Большая</span>
+                    </label>
+
+                </div>
+
             </div>
 
-            <div class="block hidden" id="toppingsDiv">
-                <h2>Дополнительные ингредиенты</h2>
-                <label><input type="checkbox" value="сливочная моцарелла"> Сливочная моцарелла</label><br>
-                <label><input type="checkbox" value="сырный борт"> Сырный борт</label><br>
-                <label><input type="checkbox" value="чедер и пармезан"> Чедер и пармезан</label>
+            <div id="toppingsDiv">
+
+                <h2>Добавки</h2>
+
+                <div class="toppings-gallery">
+
+                    <div class="topping-item" data-topping="сливочная моцарелла">
+                        <img src="assets/img/моцарелла.png" alt="Сливочная моцарелла">
+                        <p>Сливочная<br>моцарелла</p>
+                    </div>
+
+                    <div class="topping-item" data-topping="сырный борт">
+                        <img src="assets/img/сырный_бортик.png" alt="Сырный борт">
+                        <p>Сырный<br>борт</p>
+                    </div>
+
+                    <div class="topping-item" data-topping="чедер и пармезан">
+                        <img src="assets/img/чеддер.png" alt="Чедер и пармезан">
+                        <p>Чедер и<br>пармезан</p>
+                    </div>
+
+                </div>
+
             </div>
 
-            <button id="calculateBtn" class="hidden">Показать итог</button>
+            <button id="calculateBtn">
+                Добавить в корзину за <br>
+                <span id="price">0</span> рублей
+                (<span id="calories">0</span> Ккал)
+            </button>
 
-            <div class="result-box">
-                <h2>Информация по заказу</h2>
-                <p id="result"></p>
-            </div>
-        </section>
-    </main>
+        </div>
 
-    <script src="pizzeria.js"></script>
+    </div>
+
+</div>
+
+<script src="pizzeria.js"></script>
+
 </body>
 </html>
