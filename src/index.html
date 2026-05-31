@@ -1,18 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-    <link rel="stylesheet" href="/src/assets/styles/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пиццерия</title>
+    <link rel="stylesheet" href="styles_modified.css">
 </head>
 <body>
-<div class="test" style="color: blue">
-    test
-</div>
+    <main class="page">
+        <section class="card">
+            <h1>Оформление заказа</h1>
 
-<script src="index.js"></script>
+            <div class="block">
+                <h2>Пицца</h2>
+                <select id="pizzaType">
+                    <option value="">Выберите</option>
+                    <option value="Маргарита">Маргарита</option>
+                    <option value="Пепперони">Пепперони</option>
+                    <option value="Баварская">Баварская</option>
+                </select>
+            </div>
+
+            <div class="block hidden" id="sizeDiv">
+                <h2>Размер</h2>
+                <select id="size">
+                    <option value="">Выберите</option>
+                    <option value="Большая">Большая</option>
+                    <option value="Маленькая">Маленькая</option>
+                </select>
+            </div>
+
+            <div class="block hidden" id="toppingsDiv">
+                <h2>Дополнительные ингредиенты</h2>
+                <label><input type="checkbox" value="сливочная моцарелла"> Сливочная моцарелла</label><br>
+                <label><input type="checkbox" value="сырный борт"> Сырный борт</label><br>
+                <label><input type="checkbox" value="чедер и пармезан"> Чедер и пармезан</label>
+            </div>
+
+            <button id="calculateBtn" class="hidden">Показать итог</button>
+
+            <div class="result-box">
+                <h2>Информация по заказу</h2>
+                <p id="result"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="pizzeria.js"></script>
 </body>
 </html>
